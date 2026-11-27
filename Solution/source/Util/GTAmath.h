@@ -26,6 +26,7 @@
 #include <vector>
 #include <array>
 #include <string>
+#include <cmath>
 
 typedef unsigned long DWORD;
 
@@ -875,6 +876,15 @@ void WrapAngle(float& angle);
 
 Vector3 DegreeToRadian(const Vector3& angles);
 float GetHeadingFromCoords(const Vector3& source, const Vector3& target);
+
+// GTA rotation order 2 (ZXY), degrees: x pitch, y roll, z yaw
+struct Mat3 { float m[3][3]; };
+
+Mat3 EulerToMatrix(const Vector3 deg);
+Vector3 MatrixToEuler(const Mat3& r);
+Mat3 operator*(const Mat3& a, const Mat3& b);
+
+
 
 // Colour conversion between 8-bit RGB and HSL.
 // Hue is in degrees (0-359), saturation and lightness are percentages (0-100).
